@@ -25,6 +25,9 @@ BuildRequires:	pkgconfig(speex)
 BuildRequires:	pkgconfig(theora)
 BuildRequires:	pkgconfig(vorbis)
 BuildRequires:	pkgconfig(igloo)
+BuildRequires:	pkgconfig(librhash)
+BuildRequires:	pkgconfig(libmaxminddb)
+BuildRequires:	pkgconfig(openssl)
 Provides:	streaming-server
 
 %description
