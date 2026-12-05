@@ -11,7 +11,8 @@ Source1:	status3.xsl
 Source2:	icecast.service
 Source3:	icecast.logrotate
 Source4:	icecast.xml
-# dropped (no longer applies): Patch0:		%{name}.conf.patch
+Source5:	icecast.sysusers
+# dropped (no longer applies): the old conf patch
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool-base
@@ -23,8 +24,7 @@ BuildRequires:	pkgconfig(ogg)
 BuildRequires:	pkgconfig(speex)
 BuildRequires:	pkgconfig(theora)
 BuildRequires:	pkgconfig(vorbis)
-Requires(pre,postun):	rpm-helper
-Requires(post,preun,postun):	systemd
+BuildRequires:	pkgconfig(igloo)
 Provides:	streaming-server
 
 %description
@@ -45,19 +45,7 @@ lot of fun.
 %config(noreplace) %{_sysconfdir}/%{name}.xml
 %config(noreplace) %{_sysconfdir}/logrotate.d/%{name}
 %{_unitdir}/icecast.service
-
-%pre
-%_pre_useradd %{name} %{_datadir}/%{name} /bin/false
-
-%post
-%systemd_post %{name}.service
-
-%preun
-%systemd_preun %{name}.service
-
-%postun
-%_postun_userdel %{name}
-%systemd_postun %{name}.service
+%{_sysusersdir}/icecast.conf
 
 #----------------------------------------------------------------------------
 
@@ -82,5 +70,6 @@ install -D -m 644 %{SOURCE1} %{buildroot}%{_datadir}/icecast/web/status3.xsl
 install -D -m 644 %{SOURCE2} %{buildroot}%{_unitdir}/%{name}.service
 install -D -m 644 %{SOURCE3} %{buildroot}%{_sysconfdir}/logrotate.d/icecast
 install -D -m 640 %{SOURCE4} %{buildroot}%{_sysconfdir}/icecast.xml
+install -D -m 644 %{SOURCE5} %{buildroot}%{_sysusersdir}/icecast.conf
 mkdir -p %{buildroot}%{_localstatedir}/log/icecast
 mkdir -p %{buildroot}%{_localstatedir}/run/icecast
