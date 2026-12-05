@@ -40,7 +40,7 @@ own directory servers, or support them, and c) we thought it would be a
 lot of fun.
 
 %files
-%doc AUTHORS COPYING HACKING README TODO
+%doc AUTHORS COPYING ChangeLog HACKING NEWS README.md
 %{_bindir}/%{name}
 %{_datadir}/%{name}
 %attr(-,icecast,icecast) %{_var}/log/%{name}
